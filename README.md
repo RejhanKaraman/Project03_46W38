@@ -146,7 +146,7 @@ Error metrics on the test dataset (year 2021), from
 
 Both ML models reduce the RMSE by about 60–65 % compared with the
 persistence model at all sites. The MLP gives the lowest RMSE, while
-the random forest gives the lowest MAE at sites 2–4.
+the random forest gives the lowest MAE at all 4 sites.
 
 When plotting the data, I noticed that the power time series is mostly
 piecewise linear, which indicates that the power was interpolated from
