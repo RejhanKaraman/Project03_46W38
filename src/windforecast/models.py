@@ -1,6 +1,8 @@
 """Forecasting models for one hour ahead wind power."""
 
 from abc import ABC, abstractmethod
+import pickle
+
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.neural_network import MLPRegressor
 from sklearn.pipeline import make_pipeline
@@ -49,6 +51,38 @@ class ForecastModel(ABC):
             Predicted power.
         """
 
+    def save(self, filename):
+        """
+        Save the model to a file using pickle.
+
+        Parameters
+        ----------
+        filename : str
+            Path of the output file, e.g. "outputs/model.pkl".
+        """
+        with open(filename, "wb") as file:
+            pickle.dump(self, file)
+
+    @staticmethod
+    def load(filename):
+        """
+        Load a model saved with the save method.
+
+        Parameters
+        ----------
+        filename : str
+            Path of the saved model.
+
+        Returns
+        -------
+        ForecastModel
+            The loaded model.
+        """
+        with open(filename, "rb") as file:
+            model = pickle.load(file)
+
+        return model
+
     def __repr__(self):
         return self.__class__.__name__ + "()"
 
@@ -65,6 +99,7 @@ class PersistenceModel(ForecastModel):
     def predict(self, x_data):
         """Return the current power P(t) as the forecast of P(t+1)."""
         return x_data[:, CURRENT_POWER_COLUMN]
+
 
 class SklearnModel(ForecastModel):
     """
@@ -142,4 +177,3 @@ class RandomForestModel(SklearnModel):
             random_state=random_state,
         )
         super().__init__(regressor)
-    
